@@ -1,0 +1,52 @@
+# Git and VCS
+.git/
+.gitignore
+.gitattributes
+.github/
+
+# Development and helper scripts
+scripts/
+test/
+tests/
+dev-scripts/
+release.ps1
+*.ps1
+
+# IDE and AI Agent configurations
+.vscode/
+.idea/
+.agent/
+.agents/
+AI_PROJECT_HANDBOOK.md
+
+
+# Design and raw media assets
+img/
+
+# Build artifacts, logs, and backups
+.homeybuild/
+log/
+*.log
+bck/
+**/bck/
+*.bak
+*.tmp
+
+# Secrets and environment files
+.env
+.env.*
+env.json
+env.*.json
+daikin_cloud_metadata.txt
+scripts/tokenset.json
+scripts/credentials.json
+tokenset.json
+credentials.json
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db
+release.ps1
+

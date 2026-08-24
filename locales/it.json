@@ -1,0 +1,161 @@
+{
+  "app": {
+    "name": "Daikin",
+    "description": "Controlla i condizionatori Daikin sia in locale via Wi-Fi che tramite Daikin Cloud (Onecta)."
+  },
+  "driver": {
+    "daikin_local": {
+      "name": "Condizionatore Daikin (Locale)"
+    },
+    "daikin_cloud": {
+      "name": "Condizionatore Daikin (Cloud / Onecta)"
+    }
+  },
+  "capabilities": {
+    "measure_temperature": {
+      "name": "Temperatura Interna"
+    },
+    "measure_temperature.outdoor": {
+      "name": "Temperatura Esterna"
+    },
+    "measure_humidity": {
+      "name": "Umidità Interna"
+    },
+    "measure_power": {
+      "name": "Potenza Istantanea"
+    },
+    "meter_power": {
+      "name": "Consumo Totale"
+    },
+    "daikin_powerful_mode": {
+      "name": "Modalità Powerful"
+    },
+    "daikin_econo_mode": {
+      "name": "Modalità Econo"
+    },
+    "daikin_streamer_mode": {
+      "name": "Purificatore Streamer"
+    }
+  },
+  "settings": {
+    "common": {
+      "back": "Indietro",
+      "save": "Salva Impostazioni",
+      "copy": "Copia",
+      "copied": "Copiato negli appunti!",
+      "error_generic": "Si è verificato un errore",
+      "unknown_error": "Errore sconosciuto"
+    },
+    "menu": {
+      "title": "Impostazioni Daikin",
+      "cloud_title": "Configurazione Daikin Cloud",
+      "cloud_desc": "Inserisci le credenziali API Onecta (Client ID & Client Secret)",
+      "guide_title": "Guida Configurazione Daikin Cloud",
+      "guide_desc": "Istruzioni passo-passo per ottenere le credenziali API",
+      "info_title": "Sistema e Limiti di Quota",
+      "info_desc": "Informazioni sui limiti delle API Cloud e connessione Wi-Fi locale",
+      "logs_title": "Log Diagnostici",
+      "logs_desc": "Visualizza, copia e cancella i log approfonditi dell'app e delle librerie"
+    },
+    "logs": {
+      "title": "Log Diagnostici",
+      "subtitle": "Abilita i log approfonditi delle librerie per catturare richieste di rete, risposte hardware raw e telemetria interna salvati in /userdata.",
+      "legend_status": "Configurazione Logging",
+      "enable_label": "Abilita Log di Debug Approfondito",
+      "enable_help": "Quando attivo, cattura le richieste/risposte HTTP complete, i payload grezzi del condizionatore ed eventi cloud. I file sono salvati in /userdata.",
+      "legend_files": "Elenco File di Log",
+      "rotation_info": "I log sono archiviati in /userdata e ruotati su un massimo di 3 file (max 2 MB ciascuno). Il file più vecchio viene rimosso al superamento della capacità.",
+      "no_files": "Nessun file di log presente. Abilita il logging per avviare la registrazione.",
+      "badge_active": "Attivo",
+      "badge_backup": "Backup",
+      "btn_download": "Download",
+      "btn_delete": "Elimina",
+      "btn_clear_all": "Cancella Tutti i File",
+      "btn_refresh": "Aggiorna",
+      "confirm_delete_file": "Sei sicuro di voler eliminare il file {0}?",
+      "confirm_clear_all": "Sei sicuro di voler eliminare tutti i file di log diagnostici?",
+      "msg_file_deleted": "File di log eliminato con successo.",
+      "msg_cleared": "Tutti i file di log sono stati eliminati.",
+      "download_error": "Impossibile recuperare l'URL di download",
+      "msg_enabled": "Log di debug abilitato. Le registrazioni dettagliate sono ora attive.",
+      "msg_disabled": "Log di debug disabilitato."
+    },
+    "cloud": {
+      "title": "Configurazione Daikin Cloud",
+      "subtitle": "Inserisci le credenziali del Daikin Developer Portal per abilitare la connessione ai dispositivi Daikin Cloud.",
+      "legend": "Credenziali API Onecta",
+      "client_id_label": "Client ID",
+      "client_id_placeholder": "Inserisci il Client ID...",
+      "client_id_help": "Client ID OAuth2 generato nella tua dashboard Daikin Developer.",
+      "client_secret_label": "Client Secret",
+      "client_secret_placeholder": "Inserisci il Client Secret...",
+      "client_secret_help": "Client Secret OAuth2 generato nella tua dashboard Daikin Developer.",
+      "guide_link": "Come ottenere le credenziali?",
+      "msg_saved": "Impostazioni salvate con successo! Ora puoi aggiungere dispositivi Daikin Cloud.",
+      "error_missing": "Inserisci sia il Client ID che il Client Secret."
+    },
+    "guide": {
+      "title": "Guida Configurazione Daikin Cloud",
+      "part1_title": "Istruzioni Passo-Passo",
+      "step1": "Registra un account sviluppatore sul portale Daikin Developer",
+      "step2": "Accedi e crea una nuova Applicazione nella tua dashboard sviluppatore.",
+      "step3": "Inserisci il nome dell'applicazione, una descrizione (opzionale) e imposta il Redirect URI sull'indirizzo esatto indicato di seguito:",
+      "redirect_uri_label": "Il tuo Redirect URI di Homey",
+      "copy_button": "Copia",
+      "step4": "Copia il Client ID generato e copia subito il Client Secret (ATTENZIONE: una volta confermata la creazione dell'app, il Client Secret non sarà più visibile nel portale).",
+      "step5": "Incolla entrambe le credenziali nella sezione Configurazione Daikin Cloud di questa app.",
+      "step5_prefix": "Incolla entrambe le credenziali nella sezione ",
+      "step5_link": "Configurazione Daikin Cloud",
+      "step5_suffix": " di questa app.",
+      "step6": "Avvia la procedura di associazione (pairing) di Homey per scoprire e aggiungere i tuoi condizionatori Daikin Onecta."
+    },
+    "info": {
+      "title": "Sistema e Limiti di Quota",
+      "quota_title": "Quota Daikin API Onecta",
+      "quota_desc": "Daikin impone un limite giornaliero di 200 chiamate API per client registrato. Per preservare la quota, l'app interroga i dati del dispositivo ogni 15 minuti e riceve gli aggiornamenti in tempo reale.",
+      "local_title": "Quota Daikin Connessione Locale",
+      "local_desc": "Le unità dotate di modulo di rete locale (es. schede BRP069) comunicano direttamente con Homey via HTTP senza alcun limite di quota."
+    },
+    "ip": {
+      "title": "Indirizzo IP",
+      "hint": "Indirizzo IP locale del condizionatore Daikin (es. 192.168.1.50)."
+    },
+    "update_interval_active": {
+      "title": "Intervallo Polling Attivo (secondi)",
+      "hint": "Frequenza di aggiornamento quando il condizionatore è ACCESO (predefinito: 5 secondi)."
+    },
+    "update_interval_idle": {
+      "title": "Intervallo Polling Inattivo (secondi)",
+      "hint": "Frequenza di aggiornamento quando il condizionatore è SPENTO (predefinito: 30 secondi)."
+    },
+    "polling_interval": {
+      "title": "Intervallo Polling Cloud (minuti)",
+      "hint": "Intervallo di aggiornamento dal Cloud Daikin Onecta (predefinito: 15 minuti per rispettare il limite di 200 req/giorno)."
+    }
+  },
+  "pair": {
+    "title_local": "Aggiungi Daikin (Locale)",
+    "title_cloud": "Aggiungi Daikin (Cloud / Onecta)",
+    "searching_local": "Ricerca dei condizionatori Daikin in rete locale...",
+    "searching_cloud": "Connessione a Daikin Cloud e recupero dei dispositivi in corso...",
+    "found_devices": "Seleziona un condizionatore Daikin da aggiungere:",
+    "no_devices_found": "Nessun condizionatore Daikin trovato.",
+    "credentials_required": "Client ID e Client Secret sono obbligatori.",
+    "credentials_missing": "Configura prima il Client ID e il Client Secret di Daikin Developer nelle Impostazioni dell'app.",
+    "cloud_discovery_error": "Impossibile recuperare i dispositivi da Daikin Cloud",
+    "manual_ip_title": "Inserimento Manuale IP",
+    "manual_ip_instructions": "Inserisci l'indirizzo IP del tuo condizionatore Daikin:",
+    "ip_address_label": "Indirizzo IP",
+    "ip_address_placeholder": "192.168.1.X",
+    "connecting": "Connessione al condizionatore Daikin in corso...",
+    "connection_success": "Connessione stabilita con successo!",
+    "connection_failed": "Impossibile connettersi al condizionatore Daikin all'indirizzo IP specificato.",
+    "oauth_title": "Autorizzazione Daikin Cloud",
+    "oauth_desc": "Fai clic sul pulsante sottostante per accedere al tuo account Daikin Onecta e autorizzare Homey ad accedere ai tuoi condizionatori.",
+    "oauth_button": "Accedi con Daikin",
+    "oauth_waiting": "In attesa del completamento del login Daikin...",
+    "oauth_success": "Autorizzazione completata con successo! Caricamento dispositivi...",
+    "oauth_error": "Autorizzazione fallita o scaduta. Riprova.",
+    "oauth_help": "Si aprirà una finestra sicura. Dopo aver effettuato l'accesso a Daikin, verrai reindirizzato automaticamente."
+  }
+}

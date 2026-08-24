@@ -1,0 +1,14 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Streamer Air Purifier",
+    "it": "Purificatore Streamer"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "values": [
+    { "id": "off", "title": { "en": "Off", "it": "Disattivato" } },
+    { "id": "on", "title": { "en": "On", "it": "Attivo" } }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "1.0.0": {
+    "en": "Initial release of Daikin Local app featuring fast, direct Wi-Fi control of Daikin AC units without cloud dependency.",
+    "it": "Rilascio iniziale dell'app Daikin Local con controllo diretto e veloce via Wi-Fi senza dipendenza dal cloud."
+  },
+  "1.1.0": {
+    "en": "Added support for Daikin Cloud (Onecta) connected air conditioners and expanded the app to support both local Wi-Fi and cloud integrations.",
+    "it": "Aggiunto supporto per i condizionatori connessi a Daikin Cloud (Onecta) ed estesa l'app per supportare sia l'integrazione locale Wi-Fi che via cloud."
+  }
+}

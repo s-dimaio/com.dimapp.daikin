@@ -1,0 +1,19 @@
+{
+  "name": "com.dimapp.daikin",
+  "version": "1.1.0",
+  "description": "Control Daikin AC units locally over Wi-Fi and via Daikin Cloud (Onecta)",
+  "main": "app.js",
+  "scripts": {
+    "test": "node scripts/test_daikin.js",
+    "create-pngs": "node scripts/create_pngs.js"
+  },
+  "dependencies": {
+    "daikin-controller": "^2.2.2",
+    "daikin-controller-cloud": "^2.4.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Simone Di Maio",
+  "license": "GPL-3.0-or-later"
+}

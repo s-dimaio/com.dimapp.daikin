@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      margin-left: 10px;
+      margin-right: 10px;
+      padding-top: 10px;
+    }
+
+    .homey-button-primary-full {
+      width: 100%;
+    }
+
+    .oauth-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+
+    .oauth-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(0, 151, 230, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0097e6;
+      margin-bottom: 8px;
+    }
+
+    .status-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: rgba(0, 0, 0, 0.03);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .status-container.is-active {
+      display: flex;
+    }
+
+    .status-spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(0, 151, 230, 0.2);
+      border-top-color: #0097e6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .info-box {
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: rgba(0, 151, 230, 0.05);
+      border-left: 4px solid #0097e6;
+      border-radius: 4px;
+      text-align: left;
+      font-size: 13px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    .info-box:dir(rtl) {
+      border-left: none;
+      border-right: 4px solid #0097e6;
+      text-align: right;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="content">
+    <header class="homey-header" style="margin-bottom: 10px;">
+      <h1 class="homey-title" data-i18n="pair.oauth_title"></h1>
+    </header>
+
+    <div class="oauth-container">
+      <div class="oauth-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+        </svg>
+      </div>
+
+      <p class="homey-text-regular" data-i18n="pair.oauth_desc" style="color: #444; line-height: 1.5; margin: 0;"></p>
+
+      <div style="width: 100%; margin-top: 15px;">
+        <button id="btnAuthorize" type="button" class="homey-button-primary-full" data-i18n="pair.oauth_button"></button>
+      </div>
+
+      <div id="statusContainer" class="status-container">
+        <div class="status-spinner" id="statusSpinner"></div>
+        <span id="statusText" class="homey-text-regular" data-i18n="pair.oauth_waiting" style="font-size: 13px; color: #555;"></span>
+      </div>
+
+      <div class="info-box">
+        <span data-i18n="pair.oauth_help"></span>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    (function () {
+      let isInitialized = false;
+
+      /**
+       * Initializes pairing view logic with Homey pairing instance.
+       *
+       * @private
+       * @param {object} [HomeyInstance] - Homey pairing SDK instance.
+       * @returns {void}
+       */
+      function _init(HomeyInstance) {
+        if (isInitialized) {
+          return;
+        }
+
+        const H = HomeyInstance || (typeof Homey !== 'undefined' ? Homey : null);
+        if (!H) {
+          return;
+        }
+
+        isInitialized = true;
+        if (typeof H.ready === 'function') {
+          H.ready();
+        }
+
+        const btnAuthorize = document.getElementById('btnAuthorize');
+        const statusContainer = document.getElementById('statusContainer');
+        const statusText = document.getElementById('statusText');
+        const statusSpinner = document.getElementById('statusSpinner');
+        let isAuthenticating = false;
+
+        /**
+         * Updates the visual authentication status.
+         *
+         * @private
+         * @param {string} text - Message to display.
+         * @param {boolean} showSpinner - Whether to show the loading spinner.
+         * @returns {void}
+         */
+        function _setStatus(text, showSpinner) {
+          statusContainer.classList.add('is-active');
+          statusText.textContent = text;
+          statusSpinner.style.display = showSpinner ? 'block' : 'none';
+        }
+
+        // Listen for authorization completion event from driver backend
+        H.on('authorized', function () {
+          _setStatus(H.__('pair.oauth_success'), true);
+          setTimeout(function () {
+            H.showView('list_devices');
+          }, 1000);
+        });
+
+        // Listen for authorization errors from backend
+        H.on('auth_error', function (err) {
+          isAuthenticating = false;
+          btnAuthorize.removeAttribute('disabled');
+          _setStatus(H.__('pair.oauth_error') + (err ? ' (' + err + ')' : ''), false);
+        });
+
+        // Handle Authorize button click
+        btnAuthorize.addEventListener('click', function () {
+          if (isAuthenticating) {
+            return;
+          }
+
+          isAuthenticating = true;
+          btnAuthorize.setAttribute('disabled', 'disabled');
+          _setStatus(H.__('pair.oauth_waiting'), true);
+
+          H.emit('start_auth', {}).then(function (result) {
+            if (result && result.isAuthorized) {
+              _setStatus(H.__('pair.oauth_success'), true);
+              setTimeout(function () {
+                H.showView('list_devices');
+              }, 800);
+              return;
+            }
+
+            if (result && result.redirectUri) {
+              if (typeof H.popup === 'function') {
+                H.popup(result.redirectUri);
+              } else {
+                window.open(result.redirectUri, '_blank');
+              }
+            }
+          }).catch(function (err) {
+            isAuthenticating = false;
+            btnAuthorize.removeAttribute('disabled');
+            _setStatus(H.__('pair.oauth_error') + ': ' + (err.message || err), false);
+          });
+        });
+      }
+
+      window.onHomeyReady = function (Homey) {
+        _init(Homey);
+      };
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        _init();
+      } else {
+        document.addEventListener('DOMContentLoaded', function () {
+          _init();
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

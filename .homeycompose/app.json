@@ -1,0 +1,48 @@
+{
+  "id": "com.dimapp.daikin",
+  "sdk": 3,
+  "name": {
+    "en": "Daikin Air Conditioner",
+    "it": "Climatizzatori Daikin"
+  },
+  "description": {
+    "en": "Smart, effortless climate control and comfort for your home.",
+    "it": "Il clima perfetto e il massimo comfort per la tua casa."
+  },
+  "version": "1.1.0",
+  "compatibility": ">=12.11.0",
+  "author": {
+    "name": "Simone Di Maio"
+  },
+  "category": [
+    "climate"
+  ],
+  "brandColor": "#0097e6",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "platforms": [
+    "local"
+  ],
+  "api": {
+    "getLogStatus": {
+      "method": "GET",
+      "path": "/log/status"
+    },
+    "getLogDownloadFile": {
+      "method": "GET",
+      "path": "/log/download/:index"
+    },
+    "deleteAllLogs": {
+      "method": "DELETE",
+      "path": "/log/all"
+    },
+    "deleteLogFile": {
+      "method": "DELETE",
+      "path": "/log/:index"
+    }
+  }
+}

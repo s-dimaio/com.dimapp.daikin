@@ -1,0 +1,161 @@
+{
+  "app": {
+    "name": "Daikin",
+    "description": "Control Daikin AC units locally over Wi-Fi and via Daikin Cloud (Onecta)."
+  },
+  "driver": {
+    "daikin_local": {
+      "name": "Daikin Air Conditioner (Local)"
+    },
+    "daikin_cloud": {
+      "name": "Daikin Air Conditioner (Cloud / Onecta)"
+    }
+  },
+  "capabilities": {
+    "measure_temperature": {
+      "name": "Indoor Temperature"
+    },
+    "measure_temperature.outdoor": {
+      "name": "Outdoor Temperature"
+    },
+    "measure_humidity": {
+      "name": "Indoor Humidity"
+    },
+    "measure_power": {
+      "name": "Instantaneous Power"
+    },
+    "meter_power": {
+      "name": "Total Energy"
+    },
+    "daikin_powerful_mode": {
+      "name": "Powerful Mode"
+    },
+    "daikin_econo_mode": {
+      "name": "Econo Mode"
+    },
+    "daikin_streamer_mode": {
+      "name": "Streamer Air Purifier"
+    }
+  },
+  "settings": {
+    "common": {
+      "back": "Back",
+      "save": "Save Settings",
+      "copy": "Copy",
+      "copied": "Copied to clipboard!",
+      "error_generic": "An error occurred",
+      "unknown_error": "Unknown error"
+    },
+    "menu": {
+      "title": "Daikin Settings",
+      "cloud_title": "Daikin Cloud Configuration",
+      "cloud_desc": "Configure Onecta API Client ID & Client Secret",
+      "guide_title": "Daikin Cloud Setup Guide",
+      "guide_desc": "Step-by-step instructions to obtain API credentials",
+      "info_title": "System & Rate Limits",
+      "info_desc": "Information on cloud quotas and local Wi-Fi connectivity",
+      "logs_title": "Diagnostic Logs",
+      "logs_desc": "View, copy, and clear deep application and library logs"
+    },
+    "logs": {
+      "title": "Diagnostic Logs",
+      "subtitle": "Enable deep library logging to capture detailed network requests, raw hardware responses, and internal telemetry in /userdata for troubleshooting.",
+      "legend_status": "Logging Configuration",
+      "enable_label": "Enable Deep Debug Logging",
+      "enable_help": "When enabled, captures full HTTP requests/responses, raw Daikin AC payloads, and cloud events. Files are saved in /userdata.",
+      "legend_files": "Diagnostic Log Files",
+      "rotation_info": "Logs are stored in /userdata and automatically rotated across up to 3 files (max 2 MB each). The oldest file is deleted when capacity is exceeded.",
+      "no_files": "No log files found. Enable debug logging to start recording.",
+      "badge_active": "Active",
+      "badge_backup": "Backup",
+      "btn_download": "Download",
+      "btn_delete": "Delete",
+      "btn_clear_all": "Delete All Files",
+      "btn_refresh": "Refresh",
+      "confirm_delete_file": "Are you sure you want to delete {0}?",
+      "confirm_clear_all": "Are you sure you want to delete all diagnostic log files?",
+      "msg_file_deleted": "Log file deleted successfully.",
+      "msg_cleared": "All diagnostic log files have been deleted.",
+      "download_error": "Failed to retrieve download URL",
+      "msg_enabled": "Debug logging enabled. Detailed logs are now being recorded.",
+      "msg_disabled": "Debug logging disabled."
+    },
+    "cloud": {
+      "title": "Daikin Cloud Configuration",
+      "subtitle": "Enter your Daikin Developer Portal credentials to enable Daikin Cloud device connectivity.",
+      "legend": "Onecta API Credentials",
+      "client_id_label": "Client ID",
+      "client_id_placeholder": "Enter Client ID...",
+      "client_id_help": "OAuth2 Client ID generated in your Daikin Developer dashboard.",
+      "client_secret_label": "Client Secret",
+      "client_secret_placeholder": "Enter Client Secret...",
+      "client_secret_help": "OAuth2 Client Secret generated in your Daikin Developer dashboard.",
+      "guide_link": "How to get credentials?",
+      "msg_saved": "Settings saved successfully! You can now pair Daikin Cloud devices.",
+      "error_missing": "Please enter both Client ID and Client Secret."
+    },
+    "guide": {
+      "title": "Daikin Cloud Setup Guide",
+      "part1_title": "Step-by-Step Instructions",
+      "step1": "Register a developer account on the Daikin Developer Portal",
+      "step2": "Log in and create a new Application in your developer dashboard.",
+      "step3": "Enter an application name, an optional description, and set the Redirect URI to the exact address shown below:",
+      "redirect_uri_label": "Your Homey Redirect URI",
+      "copy_button": "Copy",
+      "step4": "Copy the generated Client ID and immediately copy the Client Secret (NOTE: once application creation is confirmed, the Client Secret will no longer be visible in the portal).",
+      "step5": "Paste both credentials into the Daikin Cloud Configuration section of this app.",
+      "step5_prefix": "Paste both credentials into the ",
+      "step5_link": "Daikin Cloud Configuration",
+      "step5_suffix": " section of this app.",
+      "step6": "Start the Homey pairing wizard to discover and add your Daikin Onecta air conditioners."
+    },
+    "info": {
+      "title": "System & Rate Limits",
+      "quota_title": "Daikin Onecta API Quota",
+      "quota_desc": "Daikin enforces a daily quota limit of 200 API calls per registered client application. To preserve your quota, the app polls device data every 15 minutes and listens to real-time events.",
+      "local_title": "Daikin Local Connection Quota",
+      "local_desc": "Units with local network modules (e.g. BRP069 adapters) communicate directly with Homey over HTTP without any rate limits."
+    },
+    "ip": {
+      "title": "IP Address",
+      "hint": "Local IP address of the Daikin AC unit (e.g. 192.168.1.50)."
+    },
+    "update_interval_active": {
+      "title": "Active Polling Interval (seconds)",
+      "hint": "Polling frequency when the AC is powered ON (default: 5 seconds)."
+    },
+    "update_interval_idle": {
+      "title": "Idle Polling Interval (seconds)",
+      "hint": "Polling frequency when the AC is powered OFF (default: 30 seconds)."
+    },
+    "polling_interval": {
+      "title": "Cloud Polling Interval (minutes)",
+      "hint": "Polling interval from Daikin Onecta Cloud (default: 15 minutes to respect the 200 req/day quota)."
+    }
+  },
+  "pair": {
+    "title_local": "Add Daikin AC (Local)",
+    "title_cloud": "Add Daikin AC (Cloud / Onecta)",
+    "searching_local": "Searching for Daikin AC units on local network...",
+    "searching_cloud": "Connecting to Daikin Cloud and retrieving devices...",
+    "found_devices": "Select a Daikin AC unit to add:",
+    "no_devices_found": "No Daikin AC units were discovered.",
+    "credentials_required": "Client ID and Client Secret are required.",
+    "credentials_missing": "Please configure your Daikin Developer Client ID and Client Secret in App Settings first.",
+    "cloud_discovery_error": "Failed to retrieve devices from Daikin Cloud",
+    "manual_ip_title": "Manual IP Entry",
+    "manual_ip_instructions": "Enter the IP address of your Daikin AC unit:",
+    "ip_address_label": "IP Address",
+    "ip_address_placeholder": "192.168.1.X",
+    "connecting": "Connecting to Daikin AC...",
+    "connection_success": "Successfully connected to Daikin AC!",
+    "connection_failed": "Failed to connect to Daikin AC at the specified IP address.",
+    "oauth_title": "Daikin Cloud Authorization",
+    "oauth_desc": "Click the button below to log in to your Daikin Onecta account and authorize Homey to access your air conditioners.",
+    "oauth_button": "Log In with Daikin",
+    "oauth_waiting": "Waiting for Daikin login completion...",
+    "oauth_success": "Authorization completed successfully! Loading devices...",
+    "oauth_error": "Authorization failed or timed out. Please try again.",
+    "oauth_help": "A secure browser window will open. After logging in to Daikin, you will be redirected back automatically."
+  }
+}
